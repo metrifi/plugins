@@ -53,13 +53,14 @@ only when the article publishes on or before December 15, 2026. Every advertisem
 main internet page, carries the statement unless a 740.5(c) exception applies. Accepted forms: "This
 credit union is federally insured by the National Credit Union Administration", "Federally insured
 by NCUA", "Insured by NCUA", or the official sign image. It must be clearly legible and no smaller
-than the smallest type used for other consumer information (740.5(b)(2)), which in a long-form
-article means a closing line or a footer, not a buried inline mention. The exceptions that most
+than the smallest type used for other consumer information (740.5(b)(2)). That is the whole
+placement rule: a closing line or a footer is house practice for a long-form article, and an inline
+mention in legible type meets the regulation. The exceptions that most
 often reach an article: it does not relate to member accounts, for example loan-only content
 ((c)(11)); it already states that the credit union or its accounts are insured by NCUA ((c)(10)); it
 does not name the credit union ((c)(4)). Check the full list in 740.5(c) when another might apply.
 
-- `major` when the article promotes member accounts, no exception applies, and no accepted form
+- `major` when the article relates to member accounts, no exception applies, and no accepted form
   appears in the rendered output you reviewed. If you saw only the article copy, it is still `major`,
   but word it as an absence from the copy, not a rewrite: you cannot see the site chrome the article
   renders inside, and the reviewer can confirm it there.
@@ -71,6 +72,9 @@ does not name the credit union ((c)(4)). Check the full list in 740.5(c) when an
 - **Publication date unknown** and the statement absent: `minor`, with the question "Confirm the
   intended publication date. If it is on or before December 15, 2026, 12 CFR 740.5 requires the
   official advertising statement, and it is absent from [the rendered page | the article copy]."
+  If the institution's own policy requires the statement, also record a `major` cited to that policy
+  as above, whatever the date. Keep the `minor` and its question beside it: 12 CFR 740.5 still
+  applies if the date turns out to be on or before December 15, 2026.
 
 **740.4, the official sign (unchanged).** The official NCUA sign (the image in 740.4(b), font size
 adjustable for legibility) must appear on the internet page where the credit union accepts deposits

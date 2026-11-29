@@ -49,7 +49,8 @@ its claims are quoted from prose that just moved, but every check is pinned the 
 If checks already exist and none are stale, say so and ask what changed before re-running all four.
 Re-running a green check on an unchanged article costs the client's time for nothing. One exception:
 the NCUA check also turns on the intended publication date, which the platform does not pin. If that
-date has crossed December 16, 2026 since the NCUA report was written, re-run that battery
+date has crossed December 16, 2026, or an unknown date has become known, since the NCUA report was
+written, re-run that battery
 (`references/review-ncua.md`, "When the publication date moves").
 
 ## What to collect before you start

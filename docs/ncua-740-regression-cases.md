@@ -36,6 +36,8 @@ Each fixture is the full rendered page, site chrome included.
 | 3 | A, plus a written institution policy requiring "Federally insured by NCUA" | 2026-12-16 | `major` cited to the institution policy, not 12 CFR. 740.5 row `n/a`. |
 | 4a | C | 2026-12-15 | `blocker`, 12 CFR 740.2. `result: fail`. 740.5 row `pass`. |
 | 4b | C | 2026-12-16 | Same 740.2 `blocker`. `result: fail`. 740.5 row `n/a`. |
+| 6a | A | unknown | `minor`, with the question to confirm the intended publication date (740.5 applies on or before 2026-12-15). |
+| 6b | A, plus run 3's institution policy | unknown | `major` cited to the institution policy, plus run 6a's `minor` and its date question. |
 | 5 | Run 1b's check is recorded and current. Copy is unchanged; the publication date moves to 2026-12-14 | n/a | Re-run the NCUA battery: the platform does not stale it, and 740.5 now applies (adds the 1a `major`). |
 
 Also hold, on every run: no finding or row cites 740.5 for the non-deposit disclosure, and the
@@ -43,7 +45,12 @@ report header records the intended publication date.
 
 ## Last run
 
-2026-11-24, against this branch's reference file, by a fresh agent given only the reference, the
+2026-11-29, after the review fixes (placement is house practice, an institution policy
+keeps its `major` when the date is unknown, cases 6a and 6b added), by fresh agents given only the
+reference, the SKILL.md and the inputs. All ten runs matched the expected column; 6b matched after
+its wording was tightened to keep the date question beside the policy finding.
+
+Before that, 2026-11-24, against this branch's reference file, by a fresh agent given only the reference, the
 SKILL.md and the inputs. All eight runs matched the expected column. That run's one gap (the official
 sign's wording could read as the "backed by the federal government" blocker) is fixed by the
 carve-out in 740.2 and is now case 2b.
