@@ -474,8 +474,8 @@ source given; **do not repeat that number, it is unsourced.**
   AI models (design tools that produce diagrams, charts, or UI mockups are allowed)". The
   Software Directory Policy (4B, updated 2026-10-27) names "text-to-image" and
   "people-generation capabilities" as not allowed, and the tool generates photos of people in
-  settings. It has to be off Claude's tool list before submitting.
-  `[LOCAL 2026-11-29]`, see [anthropic-connector-submission.md](anthropic-connector-submission.md#open-decisions).
+  settings. It has to be off the listed endpoint before submitting, unless Anthropic permits it in writing (section 4).
+  `[LOCAL 2026-11-29]`, see [anthropic-connector-submission.md](anthropic-connector-submission.md#decisions).
 - `[x]` No advertising. [AN-POL] prohibits "Advertisement serving, sponsored content, or
   promotional vehicles."
 

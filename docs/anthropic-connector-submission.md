@@ -23,8 +23,9 @@ Sources: [submission](https://claude.com/docs/connectors/building/submission),
 1. **The image tool.** `generate-site-image` makes AI photos ("a person doing something in a
    setting"). Policy 4B bars connectors that generate images with AI, except design-only visual
    aids, and names "text-to-image" and "people-generation capabilities" as not allowed. The
-   Compliance step makes you acknowledge AI media generation. Do not submit while Claude
-   connections can list this tool; see [Open decisions](#open-decisions).
+   Compliance step makes you acknowledge AI media generation. Do not submit while the listed
+   endpoint serves this tool, unless Anthropic has permitted it in writing; see
+   [Decisions](#decisions).
 2. **The help page is published** at `https://metrifi.com/security/claude-connector/` (it is on
    the metrifi-website branch `metrifi/claude-connector-help` until you publish it). The docs
    allow publishing it after submitting ("required by your publish date"), but the Listing step
@@ -154,7 +155,7 @@ All seven are required.
 | Directory guidelines | The Software Directory Terms and Policy linked above. |
 | First-party API usage | Claude calls only `platform.metrifi.com`, MetriFi's own API. |
 | Financial transactions | Nothing moves money. Rates are website content that MetriFi publishes for an institution; no account, payment or transfer is touched. |
-| AI media generation | **Only once `generate-site-image` is off Claude's tool list.** See [Open decisions](#open-decisions). |
+| AI media generation | **Only once `generate-site-image` is off the listed endpoint, or Anthropic has permitted it in writing.** See [Decisions](#decisions). |
 | Prompt injection | Some read tools return text MetriFi does not write: other AI models' answers about an institution, client reviewers' comments, site page content. The public docs say so ([Connecting AI assistants](https://metrifi.com/security/ai-connections/)), every write tool is labeled so a person can require approval, and roles are enforced on the server, not in instructions. |
 | Conversation data collection | Tools receive only their own arguments. MetriFi never reads Claude's chat history, memory, conversation summaries or files. |
 | Public documentation | `https://metrifi.com/security/claude-connector/` |
@@ -232,20 +233,32 @@ the commonly used set is about 125 KB, roughly 35,000 tokens on every connection
 5B ("MCP servers must be frugal with their use of tokens") and the 24,576-byte inline ceiling
 `KnowledgeService` documents.
 
-## Open decisions
+## Decisions
 
-These were put to Ryan on 2026-11-29. Record the answers here.
+Ryan decided these on 2026-11-29.
 
-1. **`generate-site-image`.** Recommended: hide it from Claude connections only, keyed on the OAuth
-   client, so ChatGPT keeps it. Alternatives: submit as is and argue design assets (likely "Not
-   approved"), or remove it everywhere (changes the live ChatGPT app).
-2. **2F.** Recommended: disclose (done on the help page) and reword the "FETCHED, NOT BUNDLED"
-   paragraph to say the docs ship with the server. Not bundling.
-3. **Test account.** Recommended: reuse `reviewer@metrifi.com`; no new account.
+1. **`generate-site-image`: ask Anthropic in writing first, then decide.** Section 4 of the policy
+   allows a capability that is "expressly permitted by us in writing". The question to
+   `mcp-review@anthropic.com` asks whether site photography made only while building a page, and
+   saved only into that site, fits the design-only exception, and if not with people, whether
+   scenes without people would. No platform change and no submission until Anthropic answers. If
+   they say no, the fallback is a directory endpoint without the tool (for example
+   `/mcp/claude`), keeping `/mcp` whole for ChatGPT, Claude Code, the plugin and connectors added
+   by URL. That is what a wardrobe app with a people-rendering tool did; it was approved as a
+   Community connector on 2026-11-25
+   ([write-up](https://dev.to/marcoblch/my-mcp-server-broke-the-claude-directory-rules-so-i-built-a-second-endpoint-5d46)).
+   The sub-mounts' protected resource metadata (`/.well-known/oauth-protected-resource/mcp/geo`)
+   currently returns `resource: https://platform.metrifi.com/mcp`, not the mount's own URL, and
+   Anthropic requires an exact match, so a new endpoint has to fix that for its own mount.
+   Checked 2026-11-29: Canva's and Adobe's directory listings generate designs or edit existing
+   photos, not photos from a prompt, and no standalone image generator is listed.
+2. **2F: disclose and reword.** Disclosed on the help page. The rewording is
+   [metrifi-platform#1105](https://github.com/metrifi/metrifi-platform/pull/1105). The same email
+   asks Anthropic to confirm the reading.
+3. **Test account: reuse `reviewer@metrifi.com`.** No new account.
 
-Any change to the server instructions or the tool list changes the surface lock. If
-`MCP_SUBMITTED_SURFACE_SHA256` is still set in Forge from the OpenAI review, the deploy gate
-refuses it ([openai-submission.md](openai-submission.md)).
+The OpenAI review is finished (Ryan, 2026-11-29), so a surface change can deploy once
+`MCP_SUBMITTED_SURFACE_SHA256` is clear in Forge.
 
 ## After submitting
 
