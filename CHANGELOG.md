@@ -4,6 +4,10 @@ Bump the plugin `version` on every release so installed clients get the update
 with `/plugin marketplace update metrifi` (no reinstall). Claude Code keys
 updates off this field — same version, no update.
 
+## 1.4.19 — 2026-11-30
+
+- Every skill offers the Tell MetriFi page when MetriFi can't do something, a tool keeps failing, or the person is frustrated (#56). Page design uses generate-site-image for requested images (#58). exp-sweep phrases Client Health warnings (#55). exp-review dates the NCUA 740.5 check for the Dec 16, 2026 Part 740 rule (#57). Claude plugin gains its directory icon and privacy policy URL.
+
 ## 1.4.18 — 2026-10-15
 
 - OpenAI resubmission release. Justifications v5 for platform MCP surface 1.4.18: 36 tool hints re-read against OpenAI's current wording (25 reads closed world, 5 writes destructive, 6 writes open world). Checker no longer treats naming GitHub, Vercel or Google as open world. No skill changes.
