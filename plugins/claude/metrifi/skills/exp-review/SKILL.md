@@ -47,7 +47,11 @@ its claims are quoted from prose that just moved, but every check is pinned the 
    round found, who recorded it, and which results have gone stale.
 
 If checks already exist and none are stale, say so and ask what changed before re-running all four.
-Re-running a green check on an unchanged article costs the client's time for nothing.
+Re-running a green check on an unchanged article costs the client's time for nothing. One exception:
+the NCUA check also turns on the intended publication date, which the platform does not pin. If that
+date has crossed December 16, 2026, or an unknown date has become known, since the NCUA report was
+written, re-run that battery
+(`references/review-ncua.md`, "When the publication date moves").
 
 ## What to collect before you start
 
@@ -60,6 +64,9 @@ Ask once, in one message, rather than four times mid-battery:
 - **The website root.** Do not guess it. The fact battery verifies against this domain.
 - **The field of membership**, if it can be had. Without it, eligibility claims drop to `minor` with
   a question for the compliance officer instead of a verdict.
+- **The intended publication date**, from the deliverable's `publish_plan` when it is scheduled. It
+  decides whether the NCUA battery's 740.5 advertising-statement check applies (through December
+  15, 2026) or not (from December 16, 2026). Never substitute the review date.
 
 The first three usually sit in the experiment's documents already. Read before you ask.
 
@@ -206,3 +213,7 @@ crawling. These are small sites.
   compliance result, but say why in the summary, and reread before you conclude it.
 - **Assistive, not authoritative.** Every compliance report ends by handing off to a person at the
   institution. You never sign off, and you never write a sign-off that did not happen.
+
+## When something goes wrong
+
+If your reply says MetriFi can't do what the person asked, even while offering another way or asking a question, end it with one offer to tell MetriFi at https://platform.metrifi.com/id/tell-metrifi. Do the same after an unexpected tool error, a tool that keeps failing, or a person frustrated with MetriFi, even the first time. Not for a limit MetriFi sets on purpose (permission, approval, quota). Offer once per conversation; it is how MetriFi learns what to build. Draft a short note for them to paste there, in general terms, with no names, numbers or customer details. Never put the note in the link.

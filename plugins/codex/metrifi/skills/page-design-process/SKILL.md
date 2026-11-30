@@ -15,7 +15,7 @@ This is the default, highest-volume way pages get built. Phase 1 establishes the
 
 **There are no stages anymore.** If the request names "stage 3" or any other stage, don't map it yourself: say that building the remaining pages is now Phase 2, step 1, and confirm before you start.
 
-Every step below runs through MetriFi tools. Where a step can go further with something only some hosts have (reading live web pages, driving a browser, generating images), that part is optional and has a plain fallback.
+Every step below runs through MetriFi tools. Where a step can go further with something only some hosts have (reading live web pages, driving a browser), that part is optional and has a plain fallback.
 
 ## Prerequisites
 
@@ -41,7 +41,7 @@ That doc is the single source of truth for the steps; this skill frames *when* t
 | 2, 4. A/B evidence | `list-proven-patterns`, `get-proven-pattern` for the page type, `get-anti-patterns`; `get-test` for a test central to a recommendation; `search-tests` to filter by product, page type, or outcome (in place of grepping raw test files) | n/a |
 | 3. Use cases | Your reasoning, plus the user's input. If `list-connections` shows a Google Analytics property, `ga-page-users` gives real page paths and traffic for the visit context | n/a |
 | 5. Review the existing page | Ask the user for the live URL; `extract-brand(url)` reads the live site's brand signals | Read the live page with your host's web access. Without it, ask the user to paste the page's copy or key facts. Never reconstruct an existing page from memory |
-| 8. Design and build | `list-site-files` and `read-file` for the prototype page, `src/templates/`, `src/components/`, and `src/sections/`; `get-brand` for tokens; `list-rates` and `get-rate` for every `<Rate id>`; `list-site-assets` for images a human uploaded; `write-files` to commit (pass the `expected_sha` from `read-file` when overwriting) | If your host can generate images and the user asks for generated imagery, use it. Otherwise use uploaded assets or a tracked placeholder in `placeholders.md`, and ask the user to upload the real image |
+| 8. Design and build | `list-site-files` and `read-file` for the prototype page, `src/templates/`, `src/components/`, and `src/sections/`; `get-brand` for tokens; `list-rates` and `get-rate` for every `<Rate id>`; `list-site-assets` for images a human uploaded; `generate-site-image` when someone asks for an image, or to change one, and has no photo of their own for it; `write-files` to commit (pass the `expected_sha` from `read-file` when overwriting) | When someone asks for an image, or to change one, and has no photo of their own for it, use `generate-site-image` and propose the subject yourself; see `docs/site-imagery.md` (`get-doc`). A file the person gave you always wins: never generate in its place, and ask before using any other image. Their own photo reaches the site only by them giving it to you or attaching it in the page review tool. If generation answers not configured, or the client opted out of AI photos, use uploaded assets or a tracked placeholder in `placeholders.md`, and ask the person for the real photo |
 | 9. Rationale (key pages) | `get-doc("docs/rationale-docs.md")`, then `write-files` for both surfaces | n/a |
 | 10. QA | `get-doc("docs/page-qa.md")`; `get-preview-url` for the working-branch preview; `get-compliance` and `validate-brand` for the compliance items; `find-rate-usages` for rate wiring; `read-file` for the source-level checks | Load the preview in a browser you can drive, at mobile, tablet, and desktop widths, and run the full checklist yourself |
 | 11. Wrap-up | `read-file` on `src/components/Header.tsx` (and the footer), edit `HEADER_NAV`, `write-files`; find leftover `'#'` placeholders by reading the header, footer, and related pages found with `list-site-files` | n/a |
@@ -68,3 +68,7 @@ The QA gate in `docs/page-qa.md` is an observation step, and its runtime items (
 
 - No design system / prototype yet → Phase 1 of the Website Development Process, not this skill (see Prerequisites).
 - A page that intentionally breaks the established system enough to warrant fresh visual exploration → not this skill; raise it with the user before building.
+
+## When something goes wrong
+
+If your reply says MetriFi can't do what the person asked, even while offering another way or asking a question, end it with one offer to tell MetriFi at https://platform.metrifi.com/id/tell-metrifi. Do the same after an unexpected tool error, a tool that keeps failing, or a person frustrated with MetriFi, even the first time. Not for a limit MetriFi sets on purpose (permission, approval, quota). Offer once per conversation; it is how MetriFi learns what to build. Draft a short note for them to paste there, in general terms, with no names, numbers or customer details. Never put the note in the link.
