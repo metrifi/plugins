@@ -27,6 +27,23 @@ In Cowork or claude.ai, add the plugin, then open its **Connectors** tab, instal
 `metrifi`, and select **Connect** to sign in with your MetriFi account. Ask
 "Who am I on MetriFi?" to confirm the connection.
 
+## Try it
+
+Three read-only prompts, one per product, once you are signed in. They use Golden Peak
+Credit Union, the fictional demo institution on MetriFi's demo account; on your own team,
+name your institution, campaign, or funnel instead.
+
+1. **"Show me the Golden Peak Credit Union site and its current rates."** Site Builder:
+   returns the site with its preview state, links to its live and draft sites, and each rate
+   with its effective date.
+2. **"What's the AI visibility for Golden Peak's Denver auto loans campaign, and which prompts
+   are tracked?"** GEO: returns the campaign's tracked consumer prompts and a ranking of how
+   often AI answers name each institution. Golden Peak is fictional, so it shows 0% while
+   real Denver-area competitors show their share.
+3. **"Show me the funnel report for the main funnel over the last 28 days."** CRO: returns
+   each funnel step's user count from the connected Google Analytics property and the
+   conversion rate between steps.
+
 ## What's inside
 
 - **One MCP connector**, `metrifi`, at `https://platform.metrifi.com/mcp`.
@@ -71,6 +88,24 @@ on your machine by itself.
 - **Search demand and AI answers come from MetriFi.** Keyword volumes (DataForSEO) and
   responses from AI assistants are gathered by the MetriFi platform at MetriFi's cost, not
   by the plugin.
+
+## Troubleshooting
+
+- **MetriFi tools don't appear, or every tool call fails to authorize.** The connector is
+  installed separately from the skills. In Cowork or claude.ai, open the plugin's
+  **Connectors** tab and select **Connect**. In Claude Code, run `/mcp`, choose `metrifi`,
+  and sign in. Then ask "Who am I on MetriFi?".
+- **"Who am I on MetriFi?" shows no team.** Your account isn't on a MetriFi team yet. Ask an
+  admin on your institution's team to invite you, or create a team when the sign-in window
+  offers it.
+- **A tool is refused for permissions.** Your role on the team decides what you can change.
+  Ask a team owner or admin for the role you need.
+- **A skill is missing or behaves like an older version.** Update the marketplace
+  (`/plugin marketplace update metrifi` in Claude Code), then start a new session.
+- **A skill says it can't read a web page or check a rendered page.** Your Claude host has
+  no browsing for it. The skill reports those items as not scored or as needing your
+  check, rather than guessing.
+- **Anything else:** email [help@metrifi.com](mailto:help@metrifi.com).
 
 ## Privacy, terms, and support
 
