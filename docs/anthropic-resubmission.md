@@ -2,20 +2,20 @@
 
 How to resubmit the MetriFi Claude plugin to Anthropic's plugin directory through the claude.ai
 developer portal, after the 2026-08-05 Console submission was rejected without a scan. Checked
-against the repo and Anthropic's published docs on **2026-10-19**. Background and the full
+against the repo and Anthropic's published docs on **2026-10-19**; the plugin checks were
+re-run on 1.5.0 on **2026-11-30**. Background and the full
 requirements research are in [submission-checklist.md](submission-checklist.md#a-claude-plugin-directory);
 what happens after listing is in [marketplace-operations.md](marketplace-operations.md).
 
-**Nothing in the plugin folder had to change.** `main` at `78d3ecf` (v1.4.18) already passes
-every check below. The README and LICENSE the portal requires landed in the plugin folder on
-2026-10-09 (`b1c67b6`). This document is the only addition.
-
-**Update for 1.5.0.** Version 1.5.0 changes the plugin folder: it removes
+**Submit 1.5.0.** Version 1.5.0 (`main` at `3a2fb32` plus the README's "Try it" and
+"Troubleshooting" sections) passes every check below. It removed
 `generate-claude-design-system` and `generate-claude-design-page`, so the plugin has 11 skills,
-names no local engine, and no longer mentions `claude.ai/design`. The check table below was
-measured on 1.4.18; re-measure its counts (skills, files, README words, description length) on
-the commit you submit. The risk and data-handling rows that named the design engine are
-updated below.
+names no local engine, and no longer mentions `claude.ai/design`. The README carries three
+example prompts and a troubleshooting section (Policy 3C and 3E). If the folder changes again
+before you submit, re-measure the counts in the table on that commit.
+
+The MCP connector is a separate listing with its own packet, `docs/anthropic-connector-submission.md`
+([#60](https://github.com/metrifi/plugins/pull/60)).
 
 ## Form values
 
@@ -78,14 +78,13 @@ included, so a few validate and retry rounds are fine.
 
 ## Validate results
 
-Run on 2026-10-19 against `78d3ecf` with Claude Code 2.1.302. Same result before and after this
-branch, since it changes no file the checks read.
+Run on 2026-11-30 against 1.5.0 with Claude Code 2.1.332.
 
 | Command | Result |
 |---|---|
 | `claude plugin validate plugins/claude/metrifi` | `✔ Validation passed`, no warnings, no errors |
 | `claude plugin validate .` (marketplace) | `✔ Validation passed`, no warnings, no errors |
-| `node tools/validate.mjs` | `✔ validation passed (metrifi plugin v1.4.18, claude + codex in sync)` |
+| `node tools/validate.mjs` | `✔ validation passed (metrifi plugin v1.5.0, claude + codex in sync)` |
 
 `claude plugin validate` only checks that files are well formed. The portal's **Validate** runs
 the directory's own checks, which are listed in Anthropic's
@@ -100,21 +99,21 @@ Each was checked by hand against the plugin folder:
 | No symlinks, submodules or LFS pointers | Blocks | None |
 | Names valid on Windows and macOS; path is letters, digits, `.`, `-`, `_` | Validation stops | Yes |
 | No `.gitattributes` with `export-ignore`, `export-subst` or `filter` | Validation stops | No `.gitattributes` at all |
-| Repo under 50 MiB archived, under 10,000 files | Validation stops | About 2 MiB, 110 files |
+| Repo under 50 MiB archived, under 10,000 files | Validation stops | About 2.1 MiB, 110 files |
 | `name` lowercase, digits, hyphens, not reserved, not taken | Blocks | `metrifi`. No entry named or mentioning MetriFi in `claude-community` (2,283 entries) or `claude-plugins-official` (315), fetched 2026-10-19 |
 | `displayName` and `author.name` in one writing system | Blocks | `MetriFi`, ASCII |
 | `description`, `author`, `version` set | Warning | All set |
-| README of 40+ words in the plugin folder, outside code blocks | Blocks | 563 words |
+| README of 40+ words in the plugin folder, outside code blocks | Blocks | 961 words |
 | `LICENSE` in the plugin folder or `license` in `plugin.json` | Blocks | Both |
-| Every non-image file under 256 KiB | Policy hold | Largest is 36,983 bytes |
-| 512 files or fewer | Policy hold | 46 |
-| Only text, standard images and fonts | Policy hold | 46 text files, no binaries |
+| Every non-image file under 256 KiB | Policy hold | Largest is 40,638 bytes (`methodology-rules.md`) |
+| 512 files or fewer | Policy hold | 45 |
+| Only text, standard images and fonts | Policy hold | 44 text files and one PNG, the directory icon (`assets/icon.png`) |
 | `.mcp.json` valid; remote server has `type` and an `https://` URL | Blocks | One `http` server at `https://platform.metrifi.com/mcp` |
 | No credentials in files; no credential read from the user's environment | Blocks / hold | None. The connector uses OAuth sign-in |
 | No launchers (`npx`, `uvx`) or lockfile installs | Blocks / hold | None |
 | No hooks, or a valid `hooks/hooks.json` | Blocks | No hooks |
-| Valid YAML frontmatter, `description` a single text value | Blocks | All 13 skills parse with PyYAML; each description is a string |
-| README describes everything the plugin runs, sends or fetches | Security scan rejects | Yes, section "What the plugin connects to, sends, and fetches". Every host named in the folder (`platform.metrifi.com`, `reports.metrifi.com`, `metrifi.com`, `claude.ai/design`, `github.com`) is disclosed there |
+| Valid YAML frontmatter, `description` a single text value | Blocks | All 11 skills parse with PyYAML; each description is a string |
+| README describes everything the plugin runs, sends or fetches | Security scan rejects | Yes, section "What the plugin connects to, sends, and fetches". Every host named in the folder (`platform.metrifi.com`, `reports.metrifi.com`, `metrifi.com`, `github.com`) is disclosed there |
 
 Policy links return HTTP 200 (checked 2026-10-19): [privacy](https://metrifi.com/legal/privacy-policy/),
 [terms](https://metrifi.com/legal/terms-of-service/), [SECURITY.md](https://github.com/metrifi/plugins/blob/main/SECURITY.md),
@@ -161,11 +160,10 @@ statements about MetriFi's data practices, so confirm each against the
 
 ## What this does not touch
 
-The OpenAI review of v1.4.18 is open, and [openai-submission.md](openai-submission.md) lists
-what must hold until its decision. This resubmission changes none of it:
+Submitting to Anthropic changes nothing on the OpenAI side; [openai-submission.md](openai-submission.md)
+tracks that review. The submission itself needs:
 
-- No version bump. The Claude and Codex manifests stay at `1.4.18`. A bump would rewrite the
-  Codex manifest too, and is not needed because no plugin file changed.
+- No version bump. 1.5.0 is the version on `main`; the README sections are not a skill change.
 - No change to skills, the Codex folder, `openai/`, `docs/openai-tool-justifications.md`, the
   MCP server URL, or its sign-in.
 - Nothing on the platform side: the surface lock, Forge environment, reviewer account and
@@ -181,7 +179,7 @@ which serves the skills ZIP uploaded to its portal.
   manual walk of the published checks, not the portal's output.
 - Whether the rejected Console submission still shows **Withdraw**. Step 2 covers both cases.
 - Length limits on the listing's name or description. The docs publish none for plugin bundles.
-  `plugin.json` `description` is 659 characters.
+  `plugin.json` `description` is 650 characters.
 - The exact wording of the four compliance acknowledgements and the data-handling questions,
   beyond the summary in [Submit your plugin](https://claude.com/docs/plugins/submit).
 - Whether a merged commit that touches only files outside the plugin folder counts as a new
