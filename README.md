@@ -65,9 +65,8 @@ codex mcp login metrifi
 MetriFi?"** — it returns your MetriFi account, which confirms the connection for
 any signed-in user (it doesn't require you to have a site yet).
 
-**No MetriFi account yet?** When the sign-in window opens you can **create a new
-MetriFi team** (if your organization doesn't have one yet), or ask an **admin on
-your existing MetriFi team to invite you** first.
+**No MetriFi account yet?** Ask an **admin on your MetriFi team to invite you**
+first. If your organization is new to MetriFi, email support@metrifi.com.
 
 ## Staying up to date
 
