@@ -1,6 +1,6 @@
 ---
 name: page-design-process
-description: "Design and build a new page for a financial-institution website the MetriFi way: grounded in MetriFi's A/B test data and built in code through the MetriFi Site Builder tools. This is Phase 2, step 1 of the Website Development Process (Page Generation), the default way pages get built: used once Phase 1 is done, meaning the site's design system and a prototype page exist and are approved, so new pages inherit the prototype's visual system and the project's design tokens. Use when someone asks for an additional page on a site whose design system and prototype already exist: 'design the HELOC page', 'PDP for savings' (PDP = Page Design Process), 'add a youth-checking page', 'design another product page'. If no design system or prototype exists yet (a brand-new client, or the very first/prototype page), this is the WRONG step: Phase 1 comes first, and this skill stops and points there. Works for credit unions and community banks, and is safe for an institution editing its own site."
+description: "Design and build a page for a financial-institution website the MetriFi way: grounded in MetriFi's A/B test data and built in code through the MetriFi Site Builder tools. This is Phase 2, step 1 of the Website Development Process (Page Generation), the default way pages get built: used once Phase 1 is done, meaning the site's design system and a prototype page exist and are approved, so new pages inherit the prototype's visual system and the project's design tokens. Use when someone asks for an additional page on a site whose design system and prototype already exist: 'design the HELOC page', 'PDP for savings' (PDP = Page Design Process). Also use to fix a weak page: 'improve this page's conversions', 'our auto loan page isn't converting'. For a new page, if no design system or prototype exists yet (a brand-new client, or the very first page), this is the WRONG step: Phase 1 comes first. Works for credit unions and community banks, and is safe for an institution editing its own site."
 ---
 
 # Page Design Process (Phase 2, step 1)
@@ -16,6 +16,10 @@ This is the default, highest-volume way pages get built. Phase 1 establishes the
 **There are no stages anymore.** If the request names "stage 3" or any other stage, don't map it yourself: say that building the remaining pages is now Phase 2, step 1, and confirm before you start.
 
 Every step below runs through MetriFi tools. Where a step can go further with something only some hosts have (reading live web pages, driving a browser), that part is optional and has a plain fallback.
+
+## When the request starts from conversions
+
+"Our auto loan page isn't converting", "improve this page's conversions", "beat our competitors' HELOC page": read `get-doc("docs/cro-prototype.md")` first and follow it. It starts from the team's own numbers, gives the person an analysis, and says when to come back to the process below. It also decides what to do when the site, its design system or its prototype page is missing, so don't stop at the prerequisites below: the person still gets the analysis.
 
 ## Prerequisites
 
@@ -66,7 +70,7 @@ The QA gate in `docs/page-qa.md` is an observation step, and its runtime items (
 
 ## When NOT to use this
 
-- No design system / prototype yet → Phase 1 of the Website Development Process, not this skill (see Prerequisites).
+- A new page with no design system / prototype yet → Phase 1 of the Website Development Process, not this skill (see Prerequisites).
 - A page that intentionally breaks the established system enough to warrant fresh visual exploration → not this skill; raise it with the user before building.
 
 ## When something goes wrong

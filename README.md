@@ -47,8 +47,8 @@ codex mcp login metrifi
   management (invite, roles, switching)
 - The MetriFi connector (`https://platform.metrifi.com/mcp`; OAuth with your MetriFi sign-in)
 - Skills: `page-design-process` (design and build new pages on a site whose design
-  system is set up; the full methodology comes from the MetriFi connector at run time,
-  behind your sign-in) and `client-report` (a measured audit of an existing site)
+  system is set up, or improve one that isn't converting; the full methodology comes
+  from the MetriFi connector at run time, behind your sign-in) and `client-report` (a measured audit of an existing site)
 - GEO experiment skills: `start` (orient, then point you at the right skill),
   `exp-status` (a read-only rollup of where every experiment and deliverable
   stands), `campaign-setup` (a new institution to a baseline campaign: its
