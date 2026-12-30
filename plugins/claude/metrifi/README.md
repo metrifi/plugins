@@ -34,7 +34,7 @@ In Cowork or claude.ai, add the plugin, then open its **Connectors** tab, instal
   - `start`: orientation, and which skill fits the job.
   - `client-report`: a measured audit of an institution's existing website.
   - `page-design-process`: designs and builds new pages on a site whose design system and
-    prototype page are already approved.
+    prototype page are already approved, and improves a page that isn't converting.
   - `campaign-setup`, `exp-research`, `exp-build`, `exp-review`, `exp-deliver`,
     `exp-revise`, `exp-status`, `exp-sweep`: GEO experiments, from a new institution's first
     campaign to a reviewed client deliverable.
